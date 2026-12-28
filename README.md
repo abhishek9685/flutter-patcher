@@ -2,8 +2,8 @@
 
 **One `.py` file, one command.** `flutter_patch.py` is fully self-contained: both
 patchers and the permissive network security configs are embedded in it, so you
-do not need to clone `patch-libflutter-tls` or `patch-netsec-conf` (or install
-keystone). The only extra Python package is `capstone`.
+do not need to clone any external repository or install keystone. The only extra
+Python package is `capstone`.
 
 It pulls an installed app (base APK + all splits) from a non-rooted phone over
 adb, disables Flutter's built-in TLS certificate verification, relaxes the app's
@@ -30,7 +30,7 @@ python flutter_patch.py com.example.app
    - the app's `networkSecurityConfig` XML (found by its
      `network-security-config` marker, binary AXML or plain text) is replaced
      with an embedded permissive config that trusts system + user CAs and allows
-     cleartext (same logic as `adityatelange/patch-netsec-conf`).
+     cleartext.
    - stale v1 (JAR) signature files are removed.
 3. `zipalign -P 16 4` (16 KB page alignment for uncompressed `.so` files), then
    `apksigner sign` with a local key, then `apksigner verify` + `zipalign -c`.
@@ -140,11 +140,9 @@ On Windows the `flutter-patch.cmd` wrapper does the same thing:
 
 The Flutter TLS patch logic is adapted from
 <https://github.com/adityatelange/patch-libflutter-tls> (MIT, (c) 2026 Aditya
-Telange; itself based on NVISOsecurity/disable-flutter-tls-verification), and
-the network security config patch format/idea from
-<https://github.com/adityatelange/patch-netsec-conf> (MIT, (c) 2026 Aditya
-Telange). Both are inlined into `flutter_patch.py`; upstream docs mention
-keystone-engine for ARM stubs, which this file no longer needs.
+Telange; itself based on NVISOsecurity/disable-flutter-tls-verification),
+inlined into `flutter_patch.py`; upstream docs mention keystone-engine for ARM
+stubs, which this file no longer needs.
 
 ## Tested on
 
