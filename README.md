@@ -87,6 +87,20 @@ On Windows the `flutter-patch.cmd` wrapper does the same thing:
 | `--keep-work` | keep temporary working files |
 | `-v, --verbose` | verbose `libflutter.so` analysis |
 
+## Signing the patched APK (required)
+
+Android will **not** install a modified APK unless it is signed again - any edit
+to the APK invalidates its original signature. `flutter_patch.py` signs the
+patched APK automatically (`zipalign` -> `apksigner sign` -> `apksigner verify`)
+with a local key stored in `.keys/flutterpatch.keystore`.
+
+If you need to sign a patched APK on your phone (for example after manual
+edits, or without the Android SDK), you can use
+[APK Explorer & Editor (AEE)](https://github.com/apk-editor/APK-Explorer-Editor) -
+it can sign APKs on-device with a test key or your own key. Since the signing
+key differs from the original app's, uninstall the original app first before
+installing the signed APK (uninstalling wipes the app's data).
+
 ## After patching: getting the traffic to your proxy
 
 - Flutter's `dart:io` networking normally **ignores the Android Wi-Fi proxy**.

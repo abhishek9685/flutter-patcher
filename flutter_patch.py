@@ -38,8 +38,6 @@ Attribution (MIT License, Copyright (c) 2026 Aditya Telange):
   - Flutter/TLS patch logic adapted from
     https://github.com/adityatelange/patch-libflutter-tls
     (which is based on NVISOsecurity/disable-flutter-tls-verification)
-  - Network security config patch idea/format adapted from
-    https://github.com/adityatelange/patch-netsec-conf
 
 Only use this on apps you own or are explicitly authorised to test.
 """
@@ -1005,8 +1003,6 @@ def patch_data_bytes(data, force_arch=None, thumb=False, path=None,
 
 # ===========================================================================
 # Part 2 - Network Security Config patch (self-contained, no external assets)
-# Adapted from https://github.com/adityatelange/patch-netsec-conf (MIT,
-# Copyright (c) 2026 Aditya Telange).
 # ===========================================================================
 
 AXML_MAGIC = b"\x03\x00\x08\x00"
