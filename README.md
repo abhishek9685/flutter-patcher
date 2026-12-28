@@ -23,10 +23,9 @@ python flutter_patch.py com.example.app
 2. Every APK is rewritten:
    - `libflutter.so` (all ABIs found): BoringSSL's `ssl_verify_peer_cert` is
      located from the binary itself (BoringSSL error-string / `ERR_put_error`
-     call-site fingerprinting + Capstone disassembly, same logic as
-     `adityatelange/patch-libflutter-tls`) and overwritten with a stub that
-     returns `ssl_verify_ok` (0). ARM/ARM64/x86/x86_64 stubs are encoded by
-     hand.
+     call-site fingerprinting + Capstone disassembly) and overwritten with a
+     stub that returns `ssl_verify_ok` (0). ARM/ARM64/x86/x86_64 stubs are
+     encoded by hand.
    - the app's `networkSecurityConfig` XML (found by its
      `network-security-config` marker, binary AXML or plain text) is replaced
      with an embedded permissive config that trusts system + user CAs and allows
@@ -149,14 +148,6 @@ installing the signed APK (uninstalling wipes the app's data).
 - `requirements.txt` - the single Python dependency (`capstone`).
 - `.keys/flutterpatch.keystore` - local signing key, generated once on first
   run.
-
-## Attribution
-
-The Flutter TLS patch logic is adapted from
-<https://github.com/adityatelange/patch-libflutter-tls> (MIT, (c) 2026 Aditya
-Telange; itself based on NVISOsecurity/disable-flutter-tls-verification),
-inlined into `flutter_patch.py`; upstream docs mention keystone-engine for ARM
-stubs, which this file no longer needs.
 
 ## Tested on
 
